@@ -4,6 +4,10 @@
 
 Keycloak is an open-source identity and access management (IAM) solution developed by Red Hat. It provides single sign-on (SSO), social login, OIDC/OAuth 2.0/SAML authentication, and centralized user management — deployed on Railway as two services: **Keycloak** + a sibling **PostgreSQL 16** database.
 
+![Keycloak admin console](assets/screenshot.png)
+
+*Screenshot from the upstream Keycloak project.*
+
 ## About Hosting Keycloak on Railway
 
 Keycloak gives you enterprise-grade authentication without the complexity of managing a dedicated identity infrastructure:
