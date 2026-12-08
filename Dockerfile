@@ -13,7 +13,7 @@
 #   (see ./postgres/) with a parent-mount volume geometry. The sibling
 #   service form sets POSTGRES_USER / POSTGRES_PASSWORD / POSTGRES_DB.
 #   Cross-service ${{...}} macros resolve empty in marketplace deploys, so
-#   the JDBC URL here uses a literal password (keycloak_pw_2026) that
+#   the JDBC URL here uses a literal password (${{postgres.POSTGRES_PASSWORD}}) that
 #   matches POSTGRES_PASSWORD in the sibling's form. Users overriding the
 #   password MUST update both forms to keep them in sync.
 

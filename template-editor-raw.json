@@ -5,7 +5,7 @@
   },
   "KC_BOOTSTRAP_ADMIN_PASSWORD": {
     "value": "${{secret(32)}}",
-    "description": "Initial admin password (Keycloak 26.x: KC_BOOTSTRAP_ADMIN_PASSWORD). Auto-generated on first deploy. After the admin user is created, changing this has no effect — use the Admin UI to rotate."
+    "description": "Initial admin password (Keycloak 26.x: KC_BOOTSTRAP_ADMIN_PASSWORD). Auto-generated on first deploy. After the admin user is created, changing this has no effect \u2014 use the Admin UI to rotate."
   },
   "KC_DB_URL": {
     "value": "jdbc:postgresql://postgres.railway.internal:5432/keycloak",
@@ -16,7 +16,7 @@
     "description": "PostgreSQL username. Must match POSTGRES_USER on the sibling postgres service."
   },
   "KC_DB_PASSWORD": {
-    "value": "keycloak_pw_2026",
+    "value": "${{postgres.POSTGRES_PASSWORD}}",
     "description": "PostgreSQL password. Must match POSTGRES_PASSWORD on the sibling postgres service. Change both at once if updating."
   },
   "KC_PROXY": {

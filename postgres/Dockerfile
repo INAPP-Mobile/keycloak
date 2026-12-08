@@ -21,6 +21,6 @@
 # (POSTGRES_USER, POSTGRES_PASSWORD, POSTGRES_DB env vars). The credentials
 # must match KC_DB_USERNAME / KC_DB_PASSWORD on the Keycloak service —
 # cross-service ${{...}} macros resolve empty in marketplace deploys, so we
-# hardcode a known password (keycloak_pw_2026) on both tiles.
+# hardcode a known password (${{postgres.POSTGRES_PASSWORD}}) on both tiles.
 
 FROM postgres:16-alpine

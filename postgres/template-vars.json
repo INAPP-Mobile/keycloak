@@ -5,7 +5,7 @@
     "isOptional": false
   },
   "POSTGRES_PASSWORD": {
-    "defaultValue": "keycloak_pw_2026",
+    "defaultValue": "${{secret(32)}}",
     "description": "PostgreSQL superuser password. Must match KC_DB_PASSWORD on the Keycloak service. Change both at once if updating.",
     "isOptional": false
   },

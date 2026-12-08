@@ -61,9 +61,9 @@ The following environment variables can be configured via the Railway dashboard 
 | `KC_HOSTNAME` | `https://${{RAILWAY_PUBLIC_DOMAIN}}` | Public URL Keycloak generates links with (Keycloak 26.x: `KC_HOSTNAME`). Includes `https://` prefix because Railway terminates TLS upstream. |
 | `KC_BOOTSTRAP_ADMIN_USERNAME` | `admin` | Initial admin username (Keycloak 26.x: replaces deprecated `KEYCLOAK_ADMIN`). |
 | `KC_BOOTSTRAP_ADMIN_PASSWORD` | `${{secret(32)}}` | Initial admin password. Auto-generated on first deploy. After the admin user is created, changing this has no effect — use the Admin UI to rotate. |
-| `KC_DB_URL` | `jdbc:postgresql://keycloak:keycloak_pw_2026@postgres.railway.internal:5432/keycloak` | PostgreSQL JDBC URL. The password (`keycloak_pw_2026`) MUST match `POSTGRES_PASSWORD` on the postgres tile. |
+| `KC_DB_URL` | `jdbc:postgresql://keycloak:${{postgres.POSTGRES_PASSWORD}}@postgres.railway.internal:5432/keycloak` | PostgreSQL JDBC URL. The password (`${{postgres.POSTGRES_PASSWORD}}`) MUST match `POSTGRES_PASSWORD` on the postgres tile. |
 | `KC_DB_USERNAME` | `keycloak` | PostgreSQL username. Must match `POSTGRES_USER` on the postgres tile. |
-| `KC_DB_PASSWORD` | `keycloak_pw_2026` | PostgreSQL password. Must match `POSTGRES_PASSWORD` on the postgres tile. |
+| `KC_DB_PASSWORD` | `${{postgres.POSTGRES_PASSWORD}}` | PostgreSQL password. Must match `POSTGRES_PASSWORD` on the postgres tile. |
 | `KC_PROXY` | `edge` | Proxy mode: `edge` (Railway TLS), `passthrough`, or `reencrypt`. |
 | `KC_PROXY_HEADERS` | `xforwarded` | Proxy headers handling (Keycloak 26.x: `KC_PROXY_HEADERS`). Set to `xforwarded` when behind a reverse proxy so Keycloak honors `X-Forwarded-*` headers. |
 | `KC_HTTP_ENABLED` | `true` | Plain HTTP listener. Required when `KC_PROXY=edge`. |
@@ -74,13 +74,13 @@ The **postgres** service tile has its own variables:
 | Variable | Default | Description |
 |----------|---------|-------------|
 | `POSTGRES_USER` | `keycloak` | Superuser. Must equal `KC_DB_USERNAME` on the keycloak tile. |
-| `POSTGRES_PASSWORD` | `keycloak_pw_2026` | Superuser password. Must equal `KC_DB_PASSWORD` on the keycloak tile. |
+| `POSTGRES_PASSWORD` | `${{postgres.POSTGRES_PASSWORD}}` | Superuser password. Must equal `KC_DB_PASSWORD` on the keycloak tile. |
 | `POSTGRES_DB` | `keycloak` | Default database. |
 | `PGDATA` | `/var/lib/postgresql/data` | Data directory. Must match the volume mount path (parent mount at `/var/lib/postgresql`). |
 
 ### Why are the passwords hardcoded?
 
-Cross-service `${{...}}` macros (like `${{postgres.POSTGRES_PASSWORD}}`) **resolve to empty strings in marketplace deploys** — this is a confirmed Railway platform limitation. To keep both services in sync, the same literal password (`keycloak_pw_2026`) is set on both tiles. **If you change one, change the other.**
+Cross-service `${{...}}` macros (like `${{postgres.POSTGRES_PASSWORD}}`) **resolve to empty strings in marketplace deploys** — this is a confirmed Railway platform limitation. To keep both services in sync, the same literal password (`${{postgres.POSTGRES_PASSWORD}}`) is set on both tiles. **If you change one, change the other.**
 
 For production deployments, rotate the password by:
 
