@@ -42,7 +42,7 @@ This template deploys **two services** in one project:
 
 | Service | Base image | Role |
 |---------|-----------|------|
-| `keycloak` | `keycloak/keycloak:26.6.4` | Identity & access management |
+| `keycloak` | `keycloak/keycloak:26.8.4` | Identity & access management |
 | `postgres` | `postgres:16-alpine` | Persistent database |
 
 Both services are connected via Railway's private network. The postgres service is created with a sibling-service pattern (a Dockerfile-based service) rather than the Railway Postgres plugin, to avoid the known `lost+found/` PGDATA crash that affects the plugin's `postgres-ssl:18` image.
