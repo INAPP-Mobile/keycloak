@@ -17,7 +17,7 @@
 #   matches POSTGRES_PASSWORD in the sibling's form. Users overriding the
 #   password MUST update both forms to keep them in sync.
 
-FROM keycloak/keycloak:26.8.4@sha256:787cf57bff6f1b363a17e15bb87e08b9807159c67c22dc643cf794b740157504
+FROM keycloak/keycloak:26.8.4@sha256:d6fa62cdbf02f731d58ecc23d26dc90d3696a7bd839d6452189ad19b454bb165
 
 # Keycloak 26.x bootstrap admin env vars (replaces deprecated KEYCLOAK_ADMIN).
 # KC_BOOTSTRAP_ADMIN_PASSWORD is provided by the template form (default
